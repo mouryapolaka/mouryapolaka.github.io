@@ -288,3 +288,6 @@ footer { border-top: 1px solid var(--border); }
 /* X profile chip */
 .chip-btn .x-icon { display: block; flex-shrink: 0; }
 .chip-btn .x-icon + .gh-label { margin-left: 6px; }
+h1 .handle a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+h1 .handle a:hover { text-decoration: underline; text-underline-offset: 4px; }
+h1 .handle .x-icon { width: .8em; height: .8em; }
