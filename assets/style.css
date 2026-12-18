@@ -85,7 +85,6 @@ a { color: inherit; }
   font-family: var(--serif); font-weight: 700; font-size: 19px; letter-spacing: -.01em;
 }
 .brand::after { content: "."; color: var(--accent); }
-.brand-short { display: none; }
 
 /* Tabs: mono labels on the right, active tab underlined in the accent colour */
 .nav { display: flex; align-items: stretch; gap: 2px; margin-left: auto; }
@@ -290,8 +289,6 @@ footer { border-top: 1px solid var(--border); }
 @media (max-width: 600px) {
   .wrap { padding: 0 16px; }
   main { padding: 44px 0 72px; }
-  .brand-full { display: none; }
-  .brand-short { display: inline; }
   .lead { font-size: 17px; }
   .panel { padding: 16px; }
   .prop-key { flex-basis: 110px; }
