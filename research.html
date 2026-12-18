@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="assets/style.css?v=6">
 <script>(function(){try{var t=localStorage.getItem('theme')==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 </head>
 <body>
@@ -48,12 +48,25 @@
 
     <div class="section">
       <div class="panel">
-        <div class="panel-head"><span class="panel-title">Lorem ipsum</span></div>
+        <div class="panel-head"><span class="panel-title">Publications</span></div>
         <div class="rows">
-          <div class="row">
-            <div class="row-meta"><span>2026</span><span class="tag purple">Lorem</span></div>
-            <div class="row-title">Lorem ipsum dolor sit amet consectetur</div>
-            <div class="row-sub">Sed do eiusmod tempor incididunt ut labore et dolore</div>
+        <!-- One publication. To add another, copy this whole block, change the details,
+             and paste its BibTeX into the hidden <pre>. -->
+          <div class="row pub">
+            <div class="row-meta"><span>2026</span><span class="tags"><span class="tag purple">NeurIPS 2026</span><span class="tag">Workshop</span></span></div>
+            <div class="row-title"><a href="https://neurips.cc/virtual/2026/loc/sydney/174507" target="_blank" rel="noopener">Multi-Horizon Forecasting of Surface Water Across Australian Waterbodies</a></div>
+            <div class="row-sub">Mourya Reddy Polaka, Michael Sean Tucker, Mukesh Prasad, Catarina Moreira · Tackling Climate Change with Machine Learning</div>
+            <div class="pub-actions">
+              <button type="button" class="chip-btn cite-open" aria-haspopup="dialog">Copy citation</button>
+              <a class="chip-btn" href="https://ccai-papers.s3.us-east-1.amazonaws.com/neurips2026/95/paper.pdf" target="_blank" rel="noopener">Paper ↗</a>
+            </div>
+            <pre class="cite-text" hidden>@inproceedings{polaka2026multihorizon,
+  title={Multi-Horizon Forecasting of Surface Water Across Australian Waterbodies},
+  author={Polaka, Mourya Reddy and Tucker, Michael Sean and Prasad, Mukesh and Moreira, Catarina},
+  booktitle={NeurIPS 2026 Workshop on Tackling Climate Change with Machine Learning},
+  url={https://www.climatechange.ai/papers/neurips2026/95},
+  year={2026}
+}</pre>
           </div>
         </div>
       </div>
@@ -70,6 +83,6 @@
   </div>
 </footer>
 
-<script src="assets/main.js"></script>
+<script src="assets/main.js?v=3"></script>
 </body>
 </html>
