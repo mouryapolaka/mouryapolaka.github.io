@@ -151,6 +151,8 @@ h1 .handle { display: block; font-family: var(--mono); font-weight: 500; font-si
 .btn:hover { background: var(--inset); }
 .btn.primary { background: var(--btn); color: var(--btn-ink); border-color: var(--btn); }
 .btn.primary:hover { opacity: .9; }
+/* Home buttons share one fixed width */
+.actions .btn { flex: 0 0 240px; justify-content: center; }
 
 /* ---------- Cards ---------- */
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 56px 0 0; }
@@ -301,6 +303,7 @@ h1 .handle .x-icon { width: .8em; height: .8em; flex-shrink: 0; }
 
 /* Small phones: keep the four tabs on one line; X and GitHub stay in the footer */
 @media (max-width: 520px) {
+  .actions .btn { flex-basis: 100%; }
   .top-right .social { display: none; }
   .top-right { border-left: 0; padding-left: 0; }
   .topbar-inner { gap: 4px; }
