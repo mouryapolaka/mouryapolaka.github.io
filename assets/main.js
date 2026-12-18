@@ -29,3 +29,39 @@
     if (y) y.textContent = new Date().getFullYear();
   });
 })();
+
+/* Publications: "Copy citation" shows the BibTeX; "Copy" puts it on the clipboard. */
+(function () {
+  function copyText(text, done) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(text, done); });
+    } else { fallback(text, done); }
+  }
+  function fallback(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('.cite-toggle, .cite-copy') : null;
+    if (!t) return;
+    var pub = t.closest('.pub');
+    var box = pub && pub.querySelector('.cite-box');
+    if (!box) return;
+    if (t.classList.contains('cite-toggle')) {
+      var open = box.hidden;
+      box.hidden = !open;
+      t.setAttribute('aria-expanded', open ? 'true' : 'false');
+      t.textContent = open ? 'Hide citation' : 'Copy citation';
+    } else {
+      var text = box.querySelector('.cite-text').textContent;
+      copyText(text, function () {
+        t.textContent = 'Copied';
+        setTimeout(function () { t.textContent = 'Copy'; }, 1500);
+      });
+    }
+  });
+})();
