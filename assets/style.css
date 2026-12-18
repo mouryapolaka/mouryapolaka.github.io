@@ -323,3 +323,8 @@ h1 .handle .x-icon { width: .8em; height: .8em; flex-shrink: 0; }
 }
 .cite-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px 16px; }
 .cite-close { font-size: 18px; line-height: 1; padding: 2px 9px; }
+
+/* Keep the footer at the bottom of the window on short pages */
+body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+body > main { flex: 1 0 auto; }
+body > header, body > footer { flex-shrink: 0; }
