@@ -284,3 +284,7 @@ footer { border-top: 1px solid var(--border); }
   .prop-key { flex-basis: 110px; }
   .prose { font-size: 16.5px; }
 }
+
+/* X profile chip */
+.chip-btn .x-icon { display: block; flex-shrink: 0; }
+.chip-btn .x-icon + .gh-label { margin-left: 6px; }
