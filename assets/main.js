@@ -7,8 +7,7 @@
   function currentTheme() {
     var saved = null;
     try { saved = localStorage.getItem('theme'); } catch (e) {}
-    if (saved === 'light' || saved === 'dark') return saved;
-    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    return saved === 'dark' ? 'dark' : 'light';  // light unless the visitor chose dark
   }
   function apply(t) {
     root.setAttribute('data-theme', t);
