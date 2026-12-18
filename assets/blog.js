@@ -70,11 +70,16 @@
   }
 
   function renderIndex() {
-    if (!POSTS.length) { indexEl.innerHTML = '<p class="muted small" style="padding:10px 6px">No posts yet.</p>'; return; }
+    var count = document.getElementById('post-count');
+    if (count) count.textContent = POSTS.length + (POSTS.length === 1 ? ' post' : ' posts');
+    if (!POSTS.length) { indexEl.innerHTML = '<p class="empty">No posts yet.</p>'; return; }
     indexEl.innerHTML = POSTS.map(function (p) {
-      return '<a class="db-row" href="#' + encodeURIComponent(p.slug) + '">' +
-        '<div class="db-title">' + esc(p.title) + (p.summary ? '<span class="db-sub">' + esc(p.summary) + '</span>' : '') + '</div>' +
-        '<div class="db-meta"><span class="tags">' + tagsHtml(p.tags) + '</span><span>' + esc(fmtDate(p.date)) + '</span></div>' +
+      var tags = tagsHtml(p.tags);
+      return '<a class="row" href="#' + encodeURIComponent(p.slug) + '">' +
+        '<div class="row-meta"><span>' + esc(p.date) + '</span><span>' + esc(p.reading || '') + '</span></div>' +
+        '<div class="row-title">' + esc(p.title) + '</div>' +
+        (p.summary ? '<div class="row-sub">' + esc(p.summary) + '</div>' : '') +
+        (tags ? '<div class="tags">' + tags + '</div>' : '') +
         '</a>';
     }).join('');
   }
@@ -92,13 +97,12 @@
     listEl.hidden = true;
     postEl.hidden = false;
     document.getElementById('post-title').textContent = meta.title;
-    document.getElementById('crumb-title').textContent = meta.title;
     var props = prop(ICON_CAL, 'Date', esc(fmtDate(meta.date)));
     if (meta.reading) props += prop(ICON_CLOCK, 'Reading time', esc(meta.reading));
     if (meta.tags && meta.tags.length) props += prop(ICON_TAG, 'Tags', '<span class="tags">' + tagsHtml(meta.tags) + '</span>');
     document.getElementById('post-props').innerHTML = props;
     var body = document.getElementById('post-body');
-    body.innerHTML = '<p class="muted">Loading…</p>';
+    body.innerHTML = '<p class="empty">Loading…</p>';
     document.title = meta.title + ' · Mourya Polaka';
     window.scrollTo(0, 0);
 
@@ -109,7 +113,7 @@
         if (window.hljs) body.querySelectorAll('pre code').forEach(function (b) { try { hljs.highlightElement(b); } catch (e) {} });
       })
       .catch(function () {
-        body.innerHTML = '<p class="muted">Sorry, this post could not be loaded.</p>';
+        body.innerHTML = '<p class="empty">Sorry, this post could not be loaded.</p>';
       });
   }
 
@@ -128,6 +132,6 @@
       route();
     })
     .catch(function () {
-      indexEl.innerHTML = '<p class="muted small" style="padding:10px 6px">Could not load posts.</p>';
+      indexEl.innerHTML = '<p class="empty">Could not load posts.</p>';
     });
 })();
