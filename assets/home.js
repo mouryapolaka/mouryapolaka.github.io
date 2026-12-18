@@ -1,0 +1,24 @@
+/* About page: shows the three newest posts from posts/posts.json. */
+(function () {
+  var el = document.getElementById('latest');
+  if (!el) return;
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  fetch('posts/posts.json', { cache: 'no-cache' })
+    .then(function (r) { return r.json(); })
+    .then(function (posts) {
+      posts = (posts || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; }).slice(0, 3);
+      if (!posts.length) { el.innerHTML = '<p class="empty">No posts yet.</p>'; return; }
+      el.innerHTML = posts.map(function (p) {
+        return '<a class="row" href="blog.html#' + encodeURIComponent(p.slug) + '">' +
+          '<div class="row-meta"><span>' + esc(p.date) + '</span><span>' + esc(p.reading || '') + '</span></div>' +
+          '<div class="row-title">' + esc(p.title) + '</div>' +
+          (p.summary ? '<div class="row-sub">' + esc(p.summary) + '</div>' : '') +
+          '</a>';
+      }).join('');
+    })
+    .catch(function () { el.innerHTML = '<p class="empty">Could not load posts.</p>'; });
+})();
