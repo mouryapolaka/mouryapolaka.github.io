@@ -306,12 +306,20 @@ h1 .handle .x-icon { width: .8em; height: .8em; flex-shrink: 0; }
 .row-title a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .pub-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .pub-actions .chip-btn { font-size: 13px; padding: 4px 10px; }
-.cite-box { position: relative; margin-top: 10px; }
-.cite-box[hidden] { display: none; }
-.cite-text {
-  margin: 0; padding: 12px 14px; padding-right: 76px;
+.row-meta .tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.cite-text[hidden] { display: none; }
+.cite-dialog {
+  width: min(640px, calc(100vw - 32px)); padding: 0; border: 1px solid var(--border);
+  border-radius: 12px; background: var(--card); color: var(--ink);
+  box-shadow: 0 20px 50px rgba(0,0,0,.18);
+}
+.cite-dialog::backdrop { background: rgba(20, 18, 15, .35); }
+.cite-dialog-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px 0 16px; }
+.cite-dialog .cite-text {
+  margin: 12px 16px 0; padding: 12px 14px;
   font-family: var(--mono); font-size: 12px; line-height: 1.6;
-  background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+  background: var(--inset); border-radius: 8px;
   white-space: pre; overflow-x: auto; color: var(--ink);
 }
-.cite-copy { position: absolute; top: 8px; right: 8px; font-size: 12px; padding: 3px 9px; }
+.cite-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px 16px; }
+.cite-close { font-size: 18px; line-height: 1; padding: 2px 9px; }

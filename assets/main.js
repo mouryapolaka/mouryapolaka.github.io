@@ -30,8 +30,9 @@
   });
 })();
 
-/* Publications: "Copy citation" shows the BibTeX; "Copy" puts it on the clipboard. */
+/* Publications: "Copy citation" opens a popup with the BibTeX and a Copy button. */
 (function () {
+  var dlg, pre, copyBtn;
   function copyText(text, done) {
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(text).then(done, function () { fallback(text, done); });
@@ -41,27 +42,42 @@
     var ta = document.createElement('textarea');
     ta.value = text; ta.setAttribute('readonly', '');
     ta.style.position = 'fixed'; ta.style.opacity = '0';
-    document.body.appendChild(ta); ta.select();
+    (dlg || document.body).appendChild(ta); ta.select();
     try { document.execCommand('copy'); done(); } catch (e) {}
-    document.body.removeChild(ta);
+    ta.parentNode.removeChild(ta);
+  }
+  function build() {
+    dlg = document.createElement('dialog');
+    dlg.className = 'cite-dialog';
+    dlg.setAttribute('aria-label', 'Citation');
+    dlg.innerHTML =
+      '<div class="cite-dialog-head"><span class="panel-title">Citation</span>' +
+      '<button type="button" class="chip-btn cite-close" aria-label="Close">&times;</button></div>' +
+      '<pre class="cite-text"></pre>' +
+      '<div class="cite-dialog-actions"><button type="button" class="chip-btn cite-copy">Copy</button></div>';
+    document.body.appendChild(dlg);
+    pre = dlg.querySelector('.cite-text');
+    copyBtn = dlg.querySelector('.cite-copy');
+    dlg.querySelector('.cite-close').addEventListener('click', close);
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });  // click outside
+    copyBtn.addEventListener('click', function () {
+      copyText(pre.textContent, function () {
+        copyBtn.textContent = 'Copied';
+        setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1500);
+      });
+    });
+  }
+  function close() {
+    if (dlg.close) dlg.close(); else dlg.removeAttribute('open');
   }
   document.addEventListener('click', function (e) {
-    var t = e.target.closest ? e.target.closest('.cite-toggle, .cite-copy') : null;
+    var t = e.target.closest ? e.target.closest('.cite-open') : null;
     if (!t) return;
-    var pub = t.closest('.pub');
-    var box = pub && pub.querySelector('.cite-box');
-    if (!box) return;
-    if (t.classList.contains('cite-toggle')) {
-      var open = box.hidden;
-      box.hidden = !open;
-      t.setAttribute('aria-expanded', open ? 'true' : 'false');
-      t.textContent = open ? 'Hide citation' : 'Copy citation';
-    } else {
-      var text = box.querySelector('.cite-text').textContent;
-      copyText(text, function () {
-        t.textContent = 'Copied';
-        setTimeout(function () { t.textContent = 'Copy'; }, 1500);
-      });
-    }
+    var src = t.closest('.pub') && t.closest('.pub').querySelector('.cite-text');
+    if (!src) return;
+    if (!dlg) build();
+    pre.textContent = src.textContent;
+    copyBtn.textContent = 'Copy';
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
   });
 })();
