@@ -259,6 +259,27 @@ details.toggle > summary:hover { color: var(--accent); }
 .prose th { color: var(--faint); font-weight: 500; }
 .prose .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
 
+/* ---------- Contact form ---------- */
+.muted { color: var(--soft); }
+.contact-form { display: flex; flex-direction: column; gap: 16px; }
+.field-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field-label { font-family: var(--mono); font-size: 12.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--faint); }
+.field input, .field textarea {
+  font: inherit; font-size: 15px; color: var(--ink);
+  background: var(--inset); border: 1px solid transparent; border-radius: 10px;
+  padding: 11px 14px; width: 100%; transition: border-color .15s, background .15s;
+}
+.field textarea { resize: vertical; min-height: 140px; line-height: 1.6; }
+.field input:focus, .field textarea:focus { outline: none; background: var(--card); border-color: var(--accent); }
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.form-foot .btn { cursor: pointer; font-family: inherit; }
+.form-foot .btn:disabled { opacity: .55; cursor: not-allowed; }
+.form-status { margin: 0; font-size: 14.5px; color: var(--soft); }
+.form-status.success { color: var(--tag-green-ink); }
+.form-status.error { color: var(--accent); }
+
 /* ---------- Footer ---------- */
 footer { border-top: 1px solid var(--border); }
 .footer-inner {
@@ -282,5 +303,6 @@ footer { border-top: 1px solid var(--border); }
   .lead { font-size: 17px; }
   .panel { padding: 16px; }
   .prop-key { flex-basis: 110px; }
+  .field-row { grid-template-columns: minmax(0, 1fr); }
   .prose { font-size: 16.5px; }
 }

@@ -24,6 +24,7 @@
       <a href="index.html" class="active" aria-current="page">About</a>
       <a href="research.html">Research</a>
       <a href="blog.html">Blog</a>
+      <a href="index.html#contact">Contact</a>
     </nav>
     <div class="top-right">
       <a class="chip-btn" href="https://github.com/mouryapolaka" target="_blank" rel="noopener"><span class="gh-label">GitHub</span> ↗</a>
@@ -69,6 +70,42 @@
 
       <div class="callout"><p>Lorem ipsum dolor sit amet? <a class="link" href="mailto:mourya.polaka@gmail.com">Consectetur adipiscing</a>.</p></div>
     </div>
+
+    <div class="section narrow" id="contact">
+      <div class="section-label">Contact</div>
+      <h2>Send me a message</h2>
+      <p class="muted">Have a question or an idea? Write it here and it comes straight to my inbox.</p>
+
+      <!-- Messages are delivered by Formspree (https://formspree.io).
+           Replace YOUR_FORM_ID below with the ID of your Formspree form, e.g. "xabcdwxy".
+           The form ID is meant to be public, so it is safe to commit.
+           Your email address lives only in your Formspree account, never in this repo. -->
+      <form class="panel contact-form" id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">Name</span>
+            <input type="text" name="name" autocomplete="name" maxlength="100" required>
+          </label>
+          <label class="field">
+            <span class="field-label">Email</span>
+            <input type="email" name="email" autocomplete="email" maxlength="200" required>
+          </label>
+        </div>
+        <label class="field">
+          <span class="field-label">Message</span>
+          <textarea name="message" rows="6" maxlength="5000" required></textarea>
+        </label>
+        <!-- Spam trap: hidden from people, bots tend to fill it in. Formspree drops submissions that do. -->
+        <div class="hp" aria-hidden="true">
+          <label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <input type="hidden" name="_subject" value="New message from your portfolio site">
+        <div class="form-foot">
+          <button type="submit" class="btn primary" id="contactSubmit">Send message</button>
+          <p class="form-status" id="contactStatus" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
   </div>
 </main>
 
@@ -81,5 +118,6 @@
 
 <script src="assets/main.js"></script>
 <script src="assets/home.js"></script>
+<script src="assets/contact.js"></script>
 </body>
 </html>
