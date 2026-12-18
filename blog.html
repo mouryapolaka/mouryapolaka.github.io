@@ -3,58 +3,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Blog — Mourya Polaka</title>
+<title>Blog · Mourya Polaka</title>
 <meta name="description" content="Notes on analytics, forecasting and climate data by Mourya Polaka.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
-<!-- Code highlighting themes (toggled by JS to match light/dark) -->
 <link id="hljs-light" rel="stylesheet" href="assets/vendor/styles/github.min.css">
 <link id="hljs-dark" rel="stylesheet" href="assets/vendor/styles/github-dark.min.css" disabled>
-<!-- Math -->
 <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
 <script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 </head>
 <body>
 
-<header class="nav">
-  <div class="wrap nav-inner">
-    <a href="index.html" class="brand">Mourya <span>Polaka</span></a>
-    <nav class="nav-links">
-      <a href="index.html">Home</a>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a href="index.html" class="brand">Mourya Polaka</a>
+    <nav class="nav">
+      <a href="index.html">About</a>
       <a href="research.html">Research</a>
-      <a href="blog.html" class="active">Blog</a>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode"></button>
+      <a href="blog.html" class="active" aria-current="page">Blog</a>
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode"></button>
     </nav>
   </div>
 </header>
 
 <main>
-  <div class="wrap page">
+  <div class="wrap">
 
-    <!-- LIST VIEW -->
     <section id="blog-list">
-      <div class="page-head">
-        <span class="eyebrow">Lorem ipsum</span>
-        <h1>Lorem ipsum dolor sit</h1>
-        <p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.</p>
-      </div>
-      <div id="post-index"><p class="muted">Loading posts…</p></div>
+      <div class="page-icon" aria-hidden="true">✍️</div>
+      <h1>Blog</h1>
+      <p class="subtitle">Notes on analytics, forecasting and climate data.</p>
+      <div class="db" id="post-index"><p class="muted small" style="padding:10px 6px">Loading posts…</p></div>
     </section>
 
-    <!-- POST VIEW -->
     <article id="blog-post" hidden>
-      <a href="#" class="post-back" id="back-link">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-        All posts
-      </a>
-      <div class="post-header">
-        <div class="meta" id="post-meta"></div>
-        <h1 id="post-title"></h1>
-        <div class="tags" id="post-tags"></div>
-      </div>
+      <div class="breadcrumb"><a href="blog.html">Blog</a> / <span id="crumb-title"></span></div>
+      <h1 id="post-title"></h1>
+      <div class="props" id="post-props"></div>
       <div class="prose" id="post-body"></div>
     </article>
 
@@ -62,8 +47,8 @@
 </main>
 
 <footer>
-  <div class="wrap footer-inner">
-    <span>© <span id="year"></span> Mourya Polaka · Lorem ipsum</span>
+  <div class="footer-inner wrap">
+    <span>© <span id="year"></span> Mourya Polaka</span>
     <span><a href="mailto:mourya.polaka@gmail.com">Email</a> · <a href="https://github.com/mouryapolaka" target="_blank" rel="noopener">GitHub</a></span>
   </div>
 </footer>
