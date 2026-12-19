@@ -138,6 +138,9 @@ h1 {
   margin: 22px 0 18px;
 }
 h1 .handle { display: block; font-family: var(--mono); font-weight: 500; font-size: .52em; color: var(--accent); letter-spacing: 0; margin-top: 10px; }
+.id-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: -4px 0 22px; font-family: var(--mono); font-size: 13px; color: var(--faint); }
+.id-links a { color: var(--soft); text-decoration: none; }
+.id-links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .lead { font-size: 19px; line-height: 1.7; color: var(--soft); max-width: none; margin: 0 0 28px; }
 .lead strong { color: var(--ink); font-weight: 500; }
 
