@@ -87,7 +87,7 @@
   function showList() {
     postEl.hidden = true;
     listEl.hidden = false;
-    document.title = 'Blog · Mourya Polaka';
+    document.title = 'Mourya Polaka · Blog';
     window.scrollTo(0, 0);
   }
 
