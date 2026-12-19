@@ -72,7 +72,7 @@
   function renderIndex() {
     var count = document.getElementById('post-count');
     if (count) count.textContent = POSTS.length + (POSTS.length === 1 ? ' post' : ' posts');
-    if (!POSTS.length) { indexEl.innerHTML = '<p class="empty">No posts yet.</p>'; return; }
+    if (!POSTS.length) { indexEl.innerHTML = '<p class="empty">No posts yet. Stay tuned, more to come soon.</p>'; return; }
     indexEl.innerHTML = POSTS.map(function (p) {
       var tags = tagsHtml(p.tags);
       return '<a class="row" href="#' + encodeURIComponent(p.slug) + '">' +
@@ -87,7 +87,7 @@
   function showList() {
     postEl.hidden = true;
     listEl.hidden = false;
-    document.title = 'Blog · Mourya Polaka';
+    document.title = 'Mourya Polaka · Blog';
     window.scrollTo(0, 0);
   }
 

@@ -340,6 +340,8 @@ h1 .handle .x-icon { width: .8em; height: .8em; flex-shrink: 0; }
 .row-title a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .pub-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .pub-actions .chip-btn { font-size: 13px; padding: 4px 10px; }
+.latest-more { align-self: flex-end; margin: -2px 4px 6px; font-size: 14px; color: var(--soft); text-decoration: none; }
+.latest-more:hover { color: var(--ink); }
 .row-meta .tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
 .cite-text[hidden] { display: none; }
 .cite-dialog {
