@@ -25,3 +25,29 @@
     })
     .catch(function () { el.innerHTML = '<p class="empty">Could not load posts.</p>'; });
 })();
+
+/* "See my education and experience": a slow, eased scroll instead of a jump. */
+(function () {
+  var link = document.querySelector('a.text-link[href^="#"]');
+  if (!link) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  link.addEventListener('click', function (e) {
+    var target = document.querySelector(link.getAttribute('href'));
+    if (!target || reduce) return;
+    e.preventDefault();
+    var bar = document.querySelector('.topbar');
+    var offset = (bar ? bar.offsetHeight : 0) + 20;
+    var start = window.pageYOffset;
+    var end = target.getBoundingClientRect().top + start - offset;
+    var duration = 1300, t0 = null;
+    function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function step(now) {
+      if (t0 === null) t0 = now;
+      var p = Math.min((now - t0) / duration, 1);
+      window.scrollTo(0, start + (end - start) * ease(p));
+      if (p < 1) requestAnimationFrame(step);
+      else if (history.replaceState) history.replaceState(null, '', link.getAttribute('href'));
+    }
+    requestAnimationFrame(step);
+  });
+})();
