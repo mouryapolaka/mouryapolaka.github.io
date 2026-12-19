@@ -46,7 +46,7 @@
       items = items.filter(function (i) { return i.date && i.title; })
         .sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; })
         .slice(0, 3);
-      if (!items.length) { el.innerHTML = '<p class="empty">Nothing here yet.</p>'; return; }
+      if (!items.length) { el.innerHTML = '<p class="empty">Nothing here yet. Stay tuned, more to come soon.</p>'; return; }
       el.innerHTML = items.map(function (i) {
         return '<a class="row" href="' + esc(i.href) + '"' + (i.external ? ' target="_blank" rel="noopener"' : '') + '>' +
           '<div class="row-meta"><span>' + esc(i.date) + '</span><span>' + esc(i.kind) + '</span></div>' +
