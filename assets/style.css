@@ -163,6 +163,9 @@ h1 .handle { display: block; font-family: var(--mono); font-weight: 500; font-si
 .card-label { font-family: var(--mono); font-size: 12.5px; color: var(--faint); margin-bottom: 6px; }
 .card-value { font-weight: 500; font-size: 17px; line-height: 1.35; }
 .card-sub { font-size: 14px; color: var(--soft); margin-top: 2px; }
+.stats { margin-top: 48px; }
+.stat { font-size: 15px; color: var(--soft); }
+.stat-num { font-size: 32px; font-weight: 500; line-height: 1.1; color: var(--ink); letter-spacing: -.01em; margin-right: 4px; }
 
 /* Panel with a list of inset rows (latest writing, publications) */
 .panel { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin: 20px 0; }

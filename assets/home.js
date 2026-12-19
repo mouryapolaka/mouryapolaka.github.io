@@ -1,4 +1,4 @@
-/* About page: shows the three newest posts from posts/posts.json. */
+/* About page: shows the three newest posts from posts/posts.json and the post count. */
 (function () {
   var el = document.getElementById('latest');
   if (!el) return;
@@ -10,6 +10,9 @@
   fetch('posts/posts.json', { cache: 'no-cache' })
     .then(function (r) { return r.json(); })
     .then(function (posts) {
+      var n = (posts || []).length, c = document.getElementById('postCount'), w = document.getElementById('postWord');
+      if (c) c.textContent = n;
+      if (w) w.textContent = n === 1 ? 'post' : 'posts';
       posts = (posts || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; }).slice(0, 3);
       if (!posts.length) { el.innerHTML = '<p class="empty">No posts yet.</p>'; return; }
       el.innerHTML = posts.map(function (p) {
