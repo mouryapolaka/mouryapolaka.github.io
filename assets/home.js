@@ -13,8 +13,9 @@
   function getJSON(url) {
     return fetch(url, { cache: 'no-cache' }).then(function (r) { return r.json(); }).catch(function () { return []; });
   }
+  // Sits under the item, outside its card, so it reads as a link to the whole tab.
   function browseAll(href, label) {
-    return '<a class="chip-btn" href="' + href + '">Browse all ' + label + ' →</a>';
+    return '<a class="latest-more" href="' + href + '">Browse all ' + label + ' →</a>';
   }
   function rowsFrom(url, label) {
     return fetch(url, { cache: 'no-cache' })
@@ -23,24 +24,19 @@
         var doc = new DOMParser().parseFromString(html, 'text/html');
         return Array.prototype.map.call(doc.querySelectorAll('.row[data-date]'), function (row) {
           var t = row.querySelector('.row-title');
-          var actions = row.querySelector('.pub-actions');
-          if (!actions) { actions = doc.createElement('div'); actions.className = 'pub-actions'; row.appendChild(actions); }
-          actions.insertAdjacentHTML('beforeend', browseAll(url, label));
-          return { date: row.getAttribute('data-date'), title: t ? t.textContent.trim() : '', html: row.outerHTML };
+          return { date: row.getAttribute('data-date'), title: t ? t.textContent.trim() : '', html: row.outerHTML + browseAll(url, label) };
         });
       })
       .catch(function () { return []; });
   }
   function postRow(p) {
     var tags = (p.tags || []).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('');
-    // A div rather than a link, so the row can hold its own buttons.
-    return '<div class="row">' +
+    return '<a class="row" href="blog.html#' + encodeURIComponent(p.slug) + '">' +
       '<div class="row-meta"><span>' + esc(p.date) + '</span><span>' + esc(p.reading || '') + '</span></div>' +
-      '<div class="row-title"><a href="blog.html#' + encodeURIComponent(p.slug) + '">' + esc(p.title) + '</a></div>' +
+      '<div class="row-title">' + esc(p.title) + '</div>' +
       (p.summary ? '<div class="row-sub">' + esc(p.summary) + '</div>' : '') +
       (tags ? '<div class="tags">' + tags + '</div>' : '') +
-      '<div class="pub-actions">' + browseAll('blog.html', 'posts') + '</div>' +
-      '</div>';
+      '</a>' + browseAll('blog.html', 'posts');
   }
   Promise.all([getJSON('posts/posts.json'), rowsFrom('research.html', 'research'), rowsFrom('projects.html', 'projects')])
     .then(function (res) {
