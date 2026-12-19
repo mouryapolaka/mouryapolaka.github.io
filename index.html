@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=15">
+<link rel="stylesheet" href="assets/style.css?v=21">
 <script>(function(){try{var t=localStorage.getItem('theme')==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 </head>
 <body>
@@ -41,6 +41,14 @@
       <a class="btn primary" href="research.html">Check out my research <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
       <a class="btn" href="projects.html">Browse my projects</a>
     </div>
+    <a class="text-link" href="#background">See my education and experience <span aria-hidden="true">↓</span></a>
+    <!-- Stat cards, hidden for now. Uncomment to show them again.
+    <div class="cards stats">
+      <div class="card"><div class="card-label">Work experience</div><div class="stat"><span class="stat-num">5+</span> years</div></div>
+      <div class="card"><div class="card-label">Research</div><div class="stat"><span class="stat-num">1</span> paper</div></div>
+      <div class="card"><div class="card-label">Writing</div><div class="stat"><span class="stat-num" id="postCount">–</span> <span id="postWord">posts</span></div></div>
+    </div>
+    -->
 
 
     <div class="section narrow">
@@ -50,11 +58,11 @@
       </div>
     </div>
 
-    <div class="section narrow">
+    <div class="section narrow" id="background">
       <div class="section-label">Education</div>
       <h2>Where I've studied</h2>
       <details class="toggle">
-        <summary><span class="job-logo"><img class="fill" src="assets/logos/uts.png" alt="UTS logo" width="34" height="34"></span><span class="job">Doctor of Philosophy (PhD)<span class="job-org">University of Technology Sydney</span></span><span class="summary-meta">2026 – now</span></summary>
+        <summary><span class="job-logo"><img class="fill" src="assets/logos/uts.png" alt="UTS logo" width="34" height="34"></span><span class="job">Doctor of Philosophy (PhD)<span class="job-org">University of Technology Sydney</span></span><span class="summary-meta"><span class="present">Present</span>2026 – now</span></summary>
         <div class="toggle-body"><ul>
           <li>Modelling how flood and bushfire risk in Australia changes under different climate scenarios, bringing together machine learning, statistics and climate science.</li>
           <li>First paper, on forecasting surface water across Australian waterbodies, is at a NeurIPS 2026 workshop.</li>
@@ -74,7 +82,7 @@
       <div class="section-label">Experience</div>
       <h2>Where I've worked</h2>
       <details class="toggle">
-        <summary><span class="job-logo"><img src="assets/logos/ing.png" alt="ING logo" width="24" height="16"></span><span class="job">Data Analyst IV<span class="job-org">ING Australia · Mortgages and Climate Risk</span></span><span class="summary-meta">2025 – now</span></summary>
+        <summary><span class="job-logo"><img src="assets/logos/ing.png" alt="ING logo" width="24" height="16"></span><span class="job">Data Analyst IV<span class="job-org">ING Australia · Mortgages and Climate Risk</span></span><span class="summary-meta"><span class="present">Present</span>2025 – now</span></summary>
         <div class="toggle-body"><ul>
           <li>Refining how the bank estimates the emissions tied to its home loans.</li>
           <li>Checking physical climate risk results against local hazard and property data.</li>
@@ -108,6 +116,6 @@
 </footer>
 
 <script src="assets/main.js?v=3"></script>
-<script src="assets/home.js"></script>
+<script src="assets/home.js?v=2"></script>
 </body>
 </html>
