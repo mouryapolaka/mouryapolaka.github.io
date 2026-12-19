@@ -153,6 +153,10 @@ h1 .handle { display: block; font-family: var(--mono); font-weight: 500; font-si
 .btn.primary:hover { opacity: .9; }
 /* Home buttons share one fixed width */
 .actions .btn { flex: 0 0 240px; justify-content: center; }
+.text-link { display: inline-flex; align-items: center; gap: 6px; margin: 18px 0 0 16px; font-size: 15px; color: var(--soft); text-decoration: none; }
+.text-link:hover { color: var(--ink); }
+#background { scroll-margin-top: 80px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 /* ---------- Cards ---------- */
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 56px 0 0; }
