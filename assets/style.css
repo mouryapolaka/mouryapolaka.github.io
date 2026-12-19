@@ -219,6 +219,12 @@ details.toggle[open] > summary::before { transform: rotate(90deg); }
 details.toggle > summary:hover { color: var(--accent); }
 .toggle-body { padding: 0 4px 16px 22px; color: var(--soft); font-size: 15px; }
 .toggle-body p { margin: 0 0 6px; }
+.job-logo {
+  flex: none; display: grid; place-items: center; width: 34px; height: 34px;
+  border-radius: 9px; border: 1px solid var(--border); background: #fff; overflow: hidden;
+}
+.job-logo img { width: 24px; height: auto; display: block; }
+.job-logo-text { background: var(--inset); font-family: var(--mono); font-size: 11.5px; font-weight: 600; color: var(--soft); }
 .job { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .job-org { font-size: 13.5px; font-weight: 400; color: var(--faint); }
 details.toggle > summary:hover .job-org { color: var(--faint); }
