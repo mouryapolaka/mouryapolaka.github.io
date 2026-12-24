@@ -37,12 +37,6 @@ Glimpse is a what-if money planner for everyday people. You put in where your mo
 
 It can't tell you which future you'll get. It lets you see a few of them early, while you can still do something about it.
 
-## Turns out I do this all day
-
-My PhD asks the same question about something much bigger: what happens to floods and bushfires across Australia under different climate scenarios? Nobody can hand you the one true future there either, so you study several and prepare better because of it.
-
-Glimpse is that same habit, pointed at my bank account.
-
 ## What's next
 
 Glimpse is still in development, and I'll share more here as it gets closer to being ready. Until then, next time you're stuck on a decision, try asking "what if?" a few more times than feels necessary.
