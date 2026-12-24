@@ -283,6 +283,10 @@ details.toggle > summary:hover .job-org { color: var(--faint); }
 .prose ul, .prose ol { padding-left: 22px; margin: 0 0 18px; }
 .prose li { margin: 4px 0; }
 .prose img { max-width: 100%; border-radius: 10px; }
+.prose figure { margin: 28px 0; }
+.prose figure img { display: block; width: 100%; height: auto; border-radius: 0; }
+.prose figcaption { margin-top: 10px; font-family: var(--mono); font-size: 12.5px; line-height: 1.6; color: var(--faint); }
+.prose details.toggle + :not(details) { margin-top: 24px; }
 .prose blockquote { margin: 18px 0; padding: 2px 18px; border-left: 3px solid var(--accent); color: var(--soft); }
 .prose hr { border: 0; border-top: 1px solid var(--border); margin: 32px 0; }
 .prose code { font-family: var(--mono); font-size: .86em; background: var(--inset); padding: .15em .4em; border-radius: 5px; }
