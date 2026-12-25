@@ -1,5 +1,6 @@
 /* Blog: loads posts.json, renders the index and individual Markdown posts.
-   Routing is hash-based: blog.html#<slug> opens a post, blog.html (or #) shows the list. */
+   Routing is hash-based: blog.html#<slug> opens a post, blog.html#<slug>/<section> opens it
+   at a heading, and blog.html (or #) shows the list. */
 (function () {
   var listEl = document.getElementById('blog-list');
   var postEl = document.getElementById('blog-post');
@@ -91,18 +92,22 @@
     window.scrollTo(0, 0);
   }
 
-  function showPost(slug) {
+  function showPost(slug, section) {
     var meta = POSTS.filter(function (p) { return p.slug === slug; })[0];
     if (!meta) { location.hash = ''; return; }
     listEl.hidden = true;
     postEl.hidden = false;
     document.getElementById('post-title').textContent = meta.title;
+    var summary = document.getElementById('post-summary');
+    summary.textContent = meta.summary || '';
+    summary.hidden = !meta.summary;
     var props = prop(ICON_CAL, 'Date', esc(fmtDate(meta.date)));
     if (meta.reading) props += prop(ICON_CLOCK, 'Reading time', esc(meta.reading));
     if (meta.tags && meta.tags.length) props += prop(ICON_TAG, 'Tags', '<span class="tags">' + tagsHtml(meta.tags) + '</span>');
     document.getElementById('post-props').innerHTML = props;
     var body = document.getElementById('post-body');
     body.innerHTML = '<p class="empty">Loading…</p>';
+    PostToc.clear();
     document.title = meta.title + ' · Mourya Polaka';
     window.scrollTo(0, 0);
 
@@ -111,6 +116,8 @@
       .then(function (md) {
         body.innerHTML = (window.marked ? marked.parse(md) : esc(md).replace(/\n/g, '<br>'));
         if (window.hljs) body.querySelectorAll('pre code').forEach(function (b) { try { hljs.highlightElement(b); } catch (e) {} });
+        PostToc.build(slug);
+        if (section) PostToc.goTo(section);
       })
       .catch(function () {
         body.innerHTML = '<p class="empty">Sorry, this post could not be loaded.</p>';
@@ -118,8 +125,8 @@
   }
 
   function route() {
-    var slug = decodeURIComponent((location.hash || '').replace(/^#\/?/, '').trim());
-    if (slug) showPost(slug); else showList();
+    var parts = decodeURIComponent((location.hash || '').replace(/^#\/?/, '').trim()).split('/');
+    if (parts[0]) showPost(parts[0], parts[1]); else showList();
   }
 
   window.addEventListener('hashchange', route);

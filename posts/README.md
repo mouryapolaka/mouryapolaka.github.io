@@ -5,6 +5,7 @@ The blog is plain files — no build step. To publish a new post:
 1. **Write the post** as a Markdown file in this `posts/` folder, e.g. `posts/my-new-post.md`.
    You can use headings, lists, code blocks (```` ```python ````), tables, blockquotes,
    and math with `$inline$` or `$$display$$` (KaTeX).
+   Posts with two or more `##` headings get a table of contents at the side automatically.
 
 2. **Register it** by adding an entry to `posts/posts.json` (newest anywhere — the site
    sorts by date). Each entry looks like:
