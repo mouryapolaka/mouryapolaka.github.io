@@ -30,12 +30,10 @@
       .catch(function () { return []; });
   }
   function postRow(p) {
-    var tags = (p.tags || []).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('');
     return '<a class="row" href="blog.html#' + encodeURIComponent(p.slug) + '">' +
       '<div class="row-meta"><span>' + esc(p.date) + '</span><span>' + esc(p.reading || '') + '</span></div>' +
       '<div class="row-title">' + esc(p.title) + '</div>' +
       (p.summary ? '<div class="row-sub">' + esc(p.summary) + '</div>' : '') +
-      (tags ? '<div class="tags">' + tags + '</div>' : '') +
       '</a>' + browseAll('blog.html', 'posts');
   }
   Promise.all([getJSON('posts/posts.json'), rowsFrom('research.html', 'research'), rowsFrom('projects.html', 'projects')])

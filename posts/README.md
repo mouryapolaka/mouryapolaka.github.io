@@ -16,8 +16,7 @@ The blog is plain files — no build step. To publish a new post:
      "title": "My new post",
      "date": "2026-09-15",
      "reading": "4 min read",
-     "summary": "One or two sentences shown on the blog index.",
-     "tags": ["forecasting", "notes"]
+     "summary": "One or two sentences shown on the blog index."
    }
    ```
 

@@ -60,12 +60,8 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-  function tagsHtml(tags) {
-    return (tags || []).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('');
-  }
   var ICON_CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>';
   var ICON_CLOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
-  var ICON_TAG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>';
   function prop(icon, key, val) {
     return '<div class="prop"><div class="prop-key">' + icon + key + '</div><div class="prop-val">' + val + '</div></div>';
   }
@@ -75,12 +71,10 @@
     if (count) count.textContent = POSTS.length + (POSTS.length === 1 ? ' post' : ' posts');
     if (!POSTS.length) { indexEl.innerHTML = '<p class="empty">No posts yet. Stay tuned, more to come soon.</p>'; return; }
     indexEl.innerHTML = POSTS.map(function (p) {
-      var tags = tagsHtml(p.tags);
       return '<a class="row" href="#' + encodeURIComponent(p.slug) + '">' +
         '<div class="row-meta"><span>' + esc(p.date) + '</span><span>' + esc(p.reading || '') + '</span></div>' +
         '<div class="row-title">' + esc(p.title) + '</div>' +
         (p.summary ? '<div class="row-sub">' + esc(p.summary) + '</div>' : '') +
-        (tags ? '<div class="tags">' + tags + '</div>' : '') +
         '</a>';
     }).join('');
   }
@@ -103,7 +97,6 @@
     summary.hidden = !meta.summary;
     var props = prop(ICON_CAL, 'Date', esc(fmtDate(meta.date)));
     if (meta.reading) props += prop(ICON_CLOCK, 'Reading time', esc(meta.reading));
-    if (meta.tags && meta.tags.length) props += prop(ICON_TAG, 'Tags', '<span class="tags">' + tagsHtml(meta.tags) + '</span>');
     document.getElementById('post-props').innerHTML = props;
     var body = document.getElementById('post-body');
     body.innerHTML = '<p class="empty">Loading…</p>';

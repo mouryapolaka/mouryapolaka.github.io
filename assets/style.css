@@ -285,7 +285,6 @@ details.toggle > summary:hover .job-org { color: var(--faint); }
 .post-side .prop + .prop { margin-top: 14px; }
 .post-side .prop-key, .post-side .prop-val { padding: 0; }
 .post-side .prop-key { font-size: 13.5px; margin-bottom: 2px; }
-.post-side .prop-val .tags { padding-top: 4px; }
 
 .toc { position: sticky; top: 84px; padding-top: 20px; }
 .toc > summary {
