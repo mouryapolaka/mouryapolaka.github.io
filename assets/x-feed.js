@@ -1,40 +1,32 @@
-/* Blog page: shows the latest posts from X in the "On X" panel, using X's own
-   timeline embed. The plain link in the HTML stays until the timeline has drawn,
-   so if X is blocked, slow or down, visitors still get a link to the profile.
-   The account comes from data-handle on #x-feed. */
+/* Blog page: shows chosen posts from X in the "On X" panel, using X's own
+   single-post embed. The posts are the links listed in posts/x-posts.json,
+   shown in that order. (X's whole-profile embed returned no posts for this
+   account, so it isn't used.) The plain profile link in the HTML stays until a
+   post has drawn, and X is only contacted if there are posts to show. */
 (function () {
   var box = document.getElementById('x-feed');
   if (!box) return;
   var link = box.querySelector('.row');
   var live = document.createElement('div');
-  live.className = 'x-feed-live pending';
-  box.appendChild(live);
-  var started = false, shown = null, run = 0;
+  live.className = 'x-feed-live';
+  box.insertBefore(live, link);
+  var ids = [], started = false, shown = null, run = 0;
 
   function theme() {
     return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
   }
-  function fallback() {
-    link.hidden = false;
-    live.classList.add('pending');
-  }
   function draw() {
-    if (!window.twttr || !window.twttr.widgets) return;
     var t = theme(), mine = ++run;
     shown = t;
-    fallback();
+    link.hidden = false;
     live.innerHTML = '';
-    var slot = document.createElement('div');
-    live.appendChild(slot);
-    window.twttr.widgets.createTimeline(
-      { sourceType: 'profile', screenName: box.getAttribute('data-handle') },
-      slot,
-      { theme: t, height: 600, dnt: true, chrome: 'noheader nofooter noborders transparent' }
-    ).then(function (el) {
-      if (mine !== run || !el || el.offsetHeight < 60) return;
-      live.classList.remove('pending');
-      link.hidden = true;
-    }).catch(function () {});
+    ids.forEach(function (id) {
+      var slot = document.createElement('div');
+      live.appendChild(slot);
+      window.twttr.widgets.createTweet(id, slot, { theme: t, dnt: true, align: 'center' })
+        .then(function (el) { if (el && mine === run) link.hidden = true; })
+        .catch(function () {});
+    });
   }
   function start() {
     if (started) return;
@@ -51,11 +43,17 @@
     if (shown && shown !== theme()) draw();
   });
 
-  // Only contact X once the panel is close to being on screen.
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); start(); }
-    }, { rootMargin: '300px' });
-    io.observe(box);
-  } else start();
+  fetch('posts/x-posts.json', { cache: 'no-cache' })
+    .then(function (r) { return r.json(); })
+    .then(function (urls) {
+      ids = urls.map(function (u) { var m = /\/status\/(\d+)/.exec(u); return m && m[1]; }).filter(Boolean);
+      if (!ids.length) return;
+      // Only contact X once the panel is close to being on screen.
+      if (!('IntersectionObserver' in window)) { start(); return; }
+      var io = new IntersectionObserver(function (es) {
+        if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); start(); }
+      }, { rootMargin: '300px' });
+      io.observe(box);
+    })
+    .catch(function () {});
 })();

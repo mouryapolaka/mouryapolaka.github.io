@@ -1,8 +1,4 @@
 /* Blog page: "On X" panel (see x-feed.js) */
 .x-panel { margin-top: 28px; }
-.x-feed { position: relative; }
-.x-feed-live { overflow: hidden; border-radius: 10px; }
-/* Kept laid out but invisible until X has drawn it, so its height can be measured */
-.x-feed-live.pending { position: absolute; inset: 0 0 auto; height: 1px; opacity: 0; pointer-events: none; }
 .x-feed-live iframe { max-width: 100%; }
 .x-feed .row[hidden] { display: none; }
