@@ -1,0 +1,4 @@
+/* Blog page: "On X" panel (see x-feed.js) */
+.x-panel { margin-top: 28px; }
+.x-feed-live iframe { max-width: 100%; }
+.x-feed .row[hidden] { display: none; }
